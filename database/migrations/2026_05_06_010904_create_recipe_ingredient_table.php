@@ -9,13 +9,16 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
-    {
-        Schema::create('recipe_ingredient', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+    public function up()
+{
+    Schema::create('recipe_ingredients', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('recipe_id')->constrained()->onDelete('cascade');
+        $table->foreignId('ingredient_id')->constrained()->onDelete('cascade');
+        $table->string('quantidade');
+        $table->timestamps();
+    });
+}
 
     /**
      * Reverse the migrations.
