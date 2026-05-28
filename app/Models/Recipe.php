@@ -2,27 +2,34 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Recipe extends Model
 {
-    // Relacionamento com usuário
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+    use HasFactory;
 
-    // Relacionamento com categoria
+    protected $fillable = [
+        'title',
+        'description',
+        'ingredients',
+        'preparation_method',
+        'preparation_time',
+        'difficulty',
+        'servings',
+        'category_id',
+        'user_id',
+        'rating',
+        'image'
+    ];
+
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Relacionamento com ingredientes (N:N)
-    public function ingredients()
+    public function user()
     {
-        return $this->belongsToMany(Ingredient::class)
-                    ->withPivot('quantidade')
-                    ->withTimestamps();
+        return $this->belongsTo(User::class);
     }
 }
